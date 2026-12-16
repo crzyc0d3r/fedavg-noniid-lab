@@ -1,8 +1,8 @@
-# fedavg-noniid-lab
+# Federated averaging with non-IID data
 
-Federated averaging (FedAvg) implemented from scratch in numpy, with the
-one experiment that makes federated learning's central challenge
-concrete: **what happens when client data is non-uniformly distributed.**
+Run federated averaging (FedAvg) on clients with different data
+distributions. This NumPy implementation lets you compare training when
+examples are spread evenly across clients and when they are concentrated.
 
 ## Why
 
@@ -43,17 +43,7 @@ see exactly how skewed the shards are.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    S["server: global model w_t"] -->|dispatch w_t| C1["client 1<br/>private shard (skewed classes)"]
-    S -->|dispatch w_t| C2["client 2<br/>private shard"]
-    S -->|dispatch w_t| CK["client K<br/>private shard"]
-    C1 -->|"local SGD -> w_t(1)"| AGG["FedAvg: weighted average<br/>by client sample count"]
-    C2 -->|"w_t(2)"| AGG
-    CK -->|"w_t(K)"| AGG
-    AGG -->|"w_(t+1)"| S
-    AGG --> EVAL["global test accuracy per round"]
-```
+![Federated averaging with non-IID data · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
