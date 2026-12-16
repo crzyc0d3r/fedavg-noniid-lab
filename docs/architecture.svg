@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="875" height="586" viewBox="0 0 875 586" role="img" aria-labelledby="title description">
+  <title id="title">Federated averaging with non-IID data · Architecture and data flow</title>
+  <desc id="description">server: global model w_t → client 1 private shard (skewed classes) (dispatch w_t). server: global model w_t → client 2 private shard (dispatch w_t). server: global model w_t → client K private shard (dispatch w_t). client 1 private shard (skewed classes) → FedAvg: weighted average by client sample count (local SGD -&gt; w_t(1)). client 2 private shard → FedAvg: weighted average by client sample count (w_t(2)). client K private shard → FedAvg: weighted average by client sample count (w_t(K)). FedAvg: weighted average by client sample count → server: global model w_t (w_(t+1)). FedAvg: weighted average by client sample count → global test accuracy per round.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+  </defs>
+  <rect x="1" y="1" width="873" height="584" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M366.66,55.42 C331.6,63.64 295.02,75.09 263,90.99 236.77,104.02 211.35,123.4 190.04,142.25" class="edge-bg"/><path d="M366.66,55.42 C331.6,63.64 295.02,75.09 263,90.99 236.77,104.02 211.35,123.4 190.04,142.25" class="edge"/><polygon class="arrow" points="192.57,144.83 182.52,149.08 187.72,139.49"/></g>
+    <g class="gray"><path d="M435.67,68.19 C426.7,74.69 418.45,82.26 412,90.99 399.67,107.69 393.45,129.47 390.39,149.21" class="edge-bg"/><path d="M435.67,68.19 C426.7,74.69 418.45,82.26 412,90.99 399.67,107.69 393.45,129.47 390.39,149.21" class="edge"/><polygon class="arrow" points="393.99,149.43 389.16,159.21 386.84,148.55"/></g>
+    <g class="gray"><path d="M530.02,68.49 C543.45,92.13 561.67,124.22 576.79,150.83" class="edge-bg"/><path d="M530.02,68.49 C543.45,92.13 561.67,124.22 576.79,150.83" class="edge"/><polygon class="arrow" points="579.81,148.85 581.77,159.59 573.54,152.41"/></g>
+    <g class="gray"><path d="M173.63,251.48 C193.9,272.99 220.03,296.76 248,311.99 273.28,325.76 301.7,336.41 330.06,344.62" class="edge-bg"/><path d="M173.63,251.48 C193.9,272.99 220.03,296.76 248,311.99 273.28,325.76 301.7,336.41 330.06,344.62" class="edge"/><polygon class="arrow" points="330.76,341.07 339.72,347.3 328.83,348.02"/></g>
+    <g class="gray"><path d="M409.58,239.95 C422.14,261.31 438.5,288.45 454,311.99 456.35,315.57 458.83,319.24 461.35,322.91" class="edge-bg"/><path d="M409.58,239.95 C422.14,261.31 438.5,288.45 454,311.99 456.35,315.57 458.83,319.24 461.35,322.91" class="edge"/><polygon class="arrow" points="464.28,320.81 467.22,331.32 458.36,324.94"/></g>
+    <g class="gray"><path d="M581.3,239.69 C565.74,264.11 545.21,296.33 528.31,322.85" class="edge-bg"/><path d="M581.3,239.69 C565.74,264.11 545.21,296.33 528.31,322.85" class="edge"/><polygon class="arrow" points="531.52,324.52 522.95,331.27 525.44,320.65"/></g>
+    <g class="gray"><path d="M622.2,334.51 C659.91,316.13 696.05,289.38 714,250.99 744.31,186.17 746.42,141.77 696,90.99 687.59,82.52 677.94,75.32 667.56,69.21" class="edge-bg"/><path d="M622.2,334.51 C659.91,316.13 696.05,289.38 714,250.99 744.31,186.17 746.42,141.77 696,90.99 687.59,82.52 677.94,75.32 667.56,69.21" class="edge"/><polygon class="arrow" points="665.92,72.42 658.54,64.37 669.33,66.06"/></g>
+    <g class="gray"><path d="M497,411.29 C497,421.52 497,432.8 497,443.68" class="edge-bg"/><path d="M497,411.29 C497,421.52 497,432.8 497,443.68" class="edge"/><polygon class="arrow" points="500.6,443.39 497,453.69 493.39,443.39"/></g>
+    <g class="violet"><rect class="node" x="367" y="0" width="288" height="68" rx="14"/><circle class="well" cx="398" cy="34" r="20"/><use xlink:href="#i-chip" transform="translate(384.8,20.8) scale(.55)"/><text x="532" y="40" class="main">server: global model w_t</text></g>
+    <g class="blue"><rect class="node" x="0" y="151.99" width="266" height="99" rx="14"/><circle class="well" cx="31" cy="201.49" r="20"/><use xlink:href="#i-send" transform="translate(17.8,188.29) scale(.55)"/><text x="154" y="184.49" class="main">client 1</text><text x="154" y="207.49" class="sub">private shard (skewed</text><text x="154" y="230.49" class="sub">classes)</text></g>
+    <g class="blue"><rect class="node" x="293" y="163.49" width="190" height="76" rx="14"/><circle class="well" cx="324" cy="201.49" r="20"/><use xlink:href="#i-send" transform="translate(310.8,188.29) scale(.55)"/><text x="409" y="195.99" class="main">client 2</text><text x="409" y="218.99" class="sub">private shard</text></g>
+    <g class="blue"><rect class="node" x="510" y="163.49" width="190" height="76" rx="14"/><circle class="well" cx="541" cy="201.49" r="20"/><use xlink:href="#i-send" transform="translate(527.8,188.29) scale(.55)"/><text x="626" y="195.99" class="main">client K</text><text x="626" y="218.99" class="sub">private shard</text></g>
+    <g class="blue"><rect class="node" x="344" y="335" width="306" height="76" rx="14"/><circle class="well" cx="375" cy="373" r="20"/><use xlink:href="#i-send" transform="translate(361.8,359.8) scale(.55)"/><text x="518" y="367.5" class="main">FedAvg: weighted average</text><text x="518" y="390.5" class="sub">by client sample count</text></g>
+    <g class="ink"><rect class="node" x="356" y="458" width="282" height="76" rx="14"/><circle class="well" cx="387" cy="496" r="20"/><use xlink:href="#i-bars" transform="translate(373.8,482.8) scale(.55)"/><text x="518" y="490.5" class="main">global test accuracy per</text><text x="518" y="513.5" class="main">round</text></g>
+    <g class="gray"><rect class="pill" x="267" y="94.99" width="118" height="30" rx="10"/><text x="326" y="115.59" class="badge">dispatch w_t</text></g>
+    <g class="gray"><rect class="pill" x="416" y="94.99" width="118" height="30" rx="10"/><text x="475" y="115.59" class="badge">dispatch w_t</text></g>
+    <g class="gray"><rect class="pill" x="567.63" y="94.99" width="118" height="30" rx="10"/><text x="626.63" y="115.59" class="badge">dispatch w_t</text></g>
+    <g class="gray"><rect class="pill" x="252" y="277.99" width="169" height="30" rx="10"/><text x="336.5" y="298.59" class="badge">local SGD -&gt; w_t(1)</text></g>
+    <g class="gray"><rect class="pill" x="458" y="277.99" width="70" height="30" rx="10"/><text x="493" y="298.59" class="badge">w_t(2)</text></g>
+    <g class="gray"><rect class="pill" x="561.46" y="277.99" width="70" height="30" rx="10"/><text x="596.46" y="298.59" class="badge">w_t(K)</text></g>
+    <g class="gray"><rect class="pill" x="739.57" y="186.49" width="79" height="30" rx="10"/><text x="779.07" y="207.09" class="badge">w_(t+1)</text></g>
+  </g>
+</svg>
